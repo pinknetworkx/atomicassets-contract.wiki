@@ -1,0 +1,77 @@
+# schemes
+**(Single Scope: atomicassets)**
+
+| Type           | Name         | Description                                                                                   |
+|----------------|--------------|-----------------------------------------------------------------------------------------------|
+| name           | **scheme\_name** | Name of the scheme                                                                            |
+| name           | **author**       | Author of the scheme                                                                          |
+| vector<[FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)> | **format**       | Vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s\. Each [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format) describes one attribute that can be serialized by this scheme\. |
+
+# collections
+**(Single Scope: atomicassets)**
+
+| Type             | Name                 | Description                                                                                                                                                                             |
+|------------------|----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| name             | **collection\_name**     | Name of the collection                                                                                                                                                                  |
+| name             | **author**               | Author of the collection                                                                                                                                                                |
+| vector<name>     | **authorized\_accounts** | Vector of account names\. Only these accounts can create new presets of this collection, mint assets of this collection and edit the mutable data of presets/ assets of this collection\. |
+| vector<name>     | **notify\_accounts**     | Vector of account names\. These accounts get notified on the blockchain of any actions related to this collection\. \([More Info](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Notifications)\)                                                       |
+| vector<uint8\_t> | **serialized\_data**     | [Serialized data](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization#data-serialization) of collection info\. The "collection\_format" in the config table is used for serialization\.                                                                           |
+
+# presets
+**(Single Scope: atomicassets)**
+
+| Type             | Name                        | Description                                                                                                           |
+|------------------|-----------------------------|-----------------------------------------------------------------------------------------------------------------------|
+| uint32\_t        | **id**                          | Unique auto incrementing id                                                                                           |
+| name             | **scheme\_name**                | Scheme that is used for data serialization for this preset and any child assets                                       |
+| name             | **collection\_name**            | Collection that this preset and any child assets belong to                                                            |
+| bool             | **transferable**                | Determines if child assets are transferable                                                                           |
+| bool             | **burnable**                    | Determines if child assets are burnable                                                                               |
+| vector<uint8\_t> | **max\_supply**                 | Empty vector if there is no max supply\. [Varint](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization#varint) encoded maximum amount of child assets that can be minted otherwise\. |
+| vector<uint8\_t> | **issued\_supply**              | Empty vector if there is no max supply\. [Varint](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization#varint) encoded amount of child assets that have been minted so far\.         |
+| vector<uint8\_t> | **immutable\_serialized\_data** | [Serialized data](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization#data-serialization) that can not be changed after creating the preset                                                     |
+| vector<uint8\_t> | **mutable\_serialized\_data**   | [Serialized data](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization#data-serialization) that can be changed after creating the preset                                                         |
+
+# assets
+**(Scope: \<owner\>)**
+
+| Type             | Name                        | Description                                                         |
+|------------------|-----------------------------|---------------------------------------------------------------------|
+| uint64\_t        | **id**                          | Unique auto incrementing id \(starting with 2^40\)                  |
+| uint32\_t        | **preset\_id**                  | ID of the parent preset                                             |
+| name             | **ram\_payer**                  | Account that currently pays for the RAM of this table entry         |
+| asset            | **backed\_core\_tokens**        | Quantity of core tokens that are backed to this asset \([More Info](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Backing-core-tokens)\) |
+| vector<uint8\_t> | **immutable\_serialized\_data** | [Serialized data](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization#data-serialization) that can not be changed after creating the asset    |
+| vector<uint8\_t> | **mutable\_serialized\_data**   | [Serialized data](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization#data-serialization) that can be changed after creating the asset        |
+
+# offers
+**(Single Scope: atomicassets)**
+
+| Type              | Name                  | Description                                                    |
+|-------------------|-----------------------|----------------------------------------------------------------|
+| uint64\_t         | **id**                    | Unique auto incrementing id                                    |
+| name              | **offer\_sender**         | Account name of the offer sender \(creator\)                   |
+| name              | **offer\_recipient**      | Account name of the offer recipient                            |
+| vector<uint64\_t> | **sender\_asset\_ids**    | Vector of asset ids that the sender will give to the recipient |
+| vector<uint64\_t> | **recipient\_asset\_ids** | Vector of asset ids that the recipient will give to the sender |
+| string            | **memo**                  | A memo that can be used to attach messages to trade offers     |
+
+# config
+**Singleton**
+
+| Type           | Name               | Description                                                                                                                                |
+|----------------|--------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| uint64\_t      | **asset\_counter**     | ID that the next asset created will have                                                                                                   |
+| uint64\_t      | **offer\_counter**     | ID that the next offer created will have                                                                                                   |
+| vector<[FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)> | **collection\_format** | Vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s that are used to serialize collection data\. Each [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format) describes one attribute that can be serialized by this scheme\. |
+
+# tokenconfigs
+**Singleton**
+
+This singleton is needed to comply with the tokenconfigs standard: [https://github.com/eosio-standards-wg/tokenconfigs](https://github.com/eosio-standards-wg/tokenconfigs)
+
+| Type           | Name               | Description                                                                                                                                |
+|----------------|--------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| name           | standard           | Name of the standard \(= atomicassets\)                                                                                                    |
+| string         | version            | Version of the standard                                                                                                                    |
