@@ -48,6 +48,8 @@
 # offers
 **(Single Scope: atomicassets)**
 
+**Note:** An offer's validity is checked when they are created, but they are not automatically deleted when they become invalid (because one of the sides loses ownership of at least one of the items included in the offer).
+
 | Type              | Name                  | Description                                                    |
 |-------------------|-----------------------|----------------------------------------------------------------|
 | uint64\_t         | **id**                    | Unique auto incrementing id                                    |
