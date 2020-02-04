@@ -1,0 +1,455 @@
+* **Admin actions**
+  * [init](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#init)
+  * [admincoledit](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#admincoledit)
+  * [setversion](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#setversion)
+* **Scheme actions**
+  * [createscheme](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#createscheme)
+  * [extendscheme](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#extendscheme)
+* **Collection actions**
+  * [createcol](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#createcol)
+  * [setcoldata](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#setcoldata)
+  * [addcolauth](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#addcolauth)
+  * [remcolauth](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#remcolauth)
+  * [addnotifyacc](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#addnotifyacc)
+  * [remnotifyacc](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#remnotifyacc)
+* **Preset actions**
+  * [createpre](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#createpre)
+  * [setpredata](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#setpredata)
+* **Asset actions**
+  * [mintasset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#mintasset)
+  * [setassetdata](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#setassetdata)
+  * [burnasset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#burnasset)
+* **Transfer/ Offer actions**
+  * [transfer](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#transfer)
+  * [createoffer](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#createoffer)
+  * [canceloffer](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#canceloffer)
+  * [acceptoffer](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#acceptoffer)
+  * [declineoffer](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#declineoffer)
+
+
+
+***
+
+
+# init
+
+### Description:
+
+Initializes the config and tokenconfigs table if it hasn't been initialized before, otherwise does nothing. Has to be called once after deploying the contract.
+
+### Required Authorization:
+
+**atomicassets** account.
+
+***
+
+# admincoledit
+
+### Parameters:
+
+| Type           | Name                          | Description                                                                                                                                |
+|----------------|-------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| vector<[FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)> | **collection\_format\_extension** | Vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s to be added to the _collection\_format_ that is used to serialize collection data                                          |
+
+### Description:
+
+Adds one or more lines are added to the _collection_format_ value in the config singleton. These lines are used to serialize the data of collections.
+
+### Required Authorization:
+
+**atomicassets** account.
+
+***
+
+# setversion
+
+### Parameters:
+
+| Type           | Name               | Description                                                                                                                                |
+|----------------|--------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| string         | **new\_version**       | New version string to be saved in the _tokenconfigs_ table                                                                               |
+
+### Description:
+
+Updates the version in the [tokenconfigs](https://github.com/eosio-standards-wg/tokenconfigs) table.
+
+### Required Authorization:
+
+**atomicassets** account.
+
+***
+
+# createscheme
+
+### Parameters:
+
+| Type           | Name           | Description                                                                                                                         |
+|----------------|----------------|-------------------------------------------------------------------------------------------------------------------------------------|
+| name           | **author**         | Account that creates this scheme and can later extend the format                                                                |
+| name           | **scheme\_name**   | Name of the scheme                                                                                                              |
+| vector<[FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)> | **scheme\_format** | Vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s that the scheme is initialized with\. Each [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format) describes one attribute that can be serialized by this scheme\. |
+
+### Description:
+
+Creates a new scheme. Scheme names must be unique, so no other scheme with the name _**\<scheme\_name\>**_ can exist. Schemes also can't have the name of an account that exists on the blockchain, except if the action has the authorization of that account.
+
+### Required Authorization:
+
+_**\<author\>**_
+
+***
+
+# extendscheme
+
+### Parameters:
+
+| Type           | Name                      | Description                                                                                                                    |
+|----------------|---------------------------|--------------------------------------------------------------------------------------------------------------------------------|
+| name           | **scheme\_name**              | Scheme to extend                                                                                               |
+| vector<[FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)> | **scheme\_format\_extension** | Vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s that the scheme is extended by\. Each FORMAT describes one attribute that can be serialized by this scheme\. |
+
+### Description:
+
+Extends the format of an existing scheme.
+
+### Required Authorization:
+
+Author of the scheme.
+
+***
+
+# createcol
+
+### Parameters:
+
+| Type           | Name                 | Description                                                                                                        |
+|----------------|----------------------|--------------------------------------------------------------------------------------------------------------------|
+| name           | **author**               | Account that creates the collections and can later modify it                                                   |
+| name           | **collection\_name**     | Name of the collection                                                                                         |
+| vector<name>   | **authorized\_accounts** | Vector of account names that are authorized to create/ edit both presets and assets of this collection             |
+| vector<name>   | **notify\_accounts**     | Vector of accounts that will get notified of any actions related to this collection \([More Info](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Notifications)\)                  |
+| [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **data**                 | Data that the collection is initialized with, to be serialized with the _collection\_format_ specified in the config table |
+
+### Description:
+
+Creates a new collection. Collection names must be unique, so no other collection with the name _**\<collection\_name\>**_ can exist. Collections also can't have the name of an account that exists on the blockchain, except if the action has the authorization of that account.
+
+### Required Authorization:
+
+_**\<author\>**_
+
+***
+
+# setcoldata
+
+### Parameters:
+
+| Type           | Name             | Description                                                                     |
+|----------------|------------------|---------------------------------------------------------------------------------|
+| name           | **collection\_name** | Collection to set the data of                                   |
+| [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **data**             | Data to be serialized with the _collection\_format_ specified in the config table |                              |
+
+### Description:
+
+Updates/ sets the data of a collection.
+
+### Required Authorization:
+
+Author of the collection
+
+***
+
+# addcolauth
+
+### Parameters:
+
+| Type           | Name             | Description                                                       |
+|----------------|------------------|-------------------------------------------------------------------|
+| name           | **collection\_name** | Name of the collection                                        |
+| name           | **account\_to\_add** | Account to add to the _authorized\_accounts_ vector |
+
+### Description:
+
+Adds an account to the _authroized\_accounts_ vector of a collection.
+
+### Required Authorization:
+
+Author of the collection
+
+***
+
+# remcolauth
+
+### Parameters:
+
+| Type           | Name                | Description                                                            |
+|----------------|---------------------|------------------------------------------------------------------------|
+| name           | **collection\_name**    | Name of the collection                                             |
+| name           | **account\_to\_remove** | Account to remove from the _authorized\_accounts_ vector |
+
+### Description:
+
+Removes an account from the _authroized\_accounts_ vector of a collection.
+
+### Required Authorization:
+
+Author of the collection
+
+***
+
+# addnotifyacc
+
+### Parameters:
+
+| Type           | Name             | Description                                                       |
+|----------------|------------------|-------------------------------------------------------------------|
+| name           | **collection\_name** | Name of the collection                                        |
+| name           | **account\_to\_add** | Account to add to the _notify\_accounts_ vector |
+
+### Description:
+
+Adds an account to the _notify\_accounts_ vector of a collection.
+
+### Required Authorization:
+
+Author of the collection
+
+***
+
+# remnotifyacc
+
+### Parameters:
+
+| Type           | Name                | Description                                                            |
+|----------------|---------------------|------------------------------------------------------------------------|
+| name           | **collection\_name**    | Name of the collection                                             |
+| name           | **account\_to\_remove** | Account to remove from the _notify\_accounts_ vector |
+
+### Description:
+
+Removes an account from the _notify\_accounts_ vector of a collection.
+
+### Required Authorization:
+
+Author of the collection
+
+***
+
+# createpre
+
+### Parameters:
+
+| Type           | Name                | Description                                                                                   |
+|----------------|---------------------|-----------------------------------------------------------------------------------------------|
+| name           | **authorized\_creator** | Account creating the preset                                                                  |
+| name           | **scheme\_name**        | Scheme that is used for data serialization for this preset and any child assets               |
+| name           | **collection\_name**    | Collection this preset and any child assets belong to                                         |
+| bool           | **transferable**        | Determines if child assets are transferable                                                   |
+| bool           | **burnable**            | Determines if child assets are burnable                                                       |
+| uint64\_t      | **max\_supply**         | Maximum amount of child assets that this preset can mint\. 0 if there should not be a maximum |
+| [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **immutable\_data**     | Data that can not be changed after creating the preset                                        |
+| [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **mutable\_data**       | Data that can not be changed after creating the preset                                        |
+
+
+### Description:
+
+Creates a new preset.
+
+### Required Authorization:
+
+_**\<authorized\_creator\>**_, who needs to be in the _authorized_accounts_ vector of the specified collection
+
+***
+
+# setpredata
+
+### Parameters:
+
+| Type           | Name               | Description                     |
+|----------------|--------------------|---------------------------------|
+| name           | **authorized\_editor** | Account editing the preset      |
+| uint32\_t      | **preset\_id**         | ID of the preset to edit        |
+| ATTRIBUTE\_MAP | **new\_mutable\_data** | Data to set the mutable data to |
+
+### Description:
+
+Updates/ sets the mutable data of a preset.
+
+### Required Authorization:
+
+_**\<authorized\_editor\>**_, who needs to be in the _authorized_accounts_ vector of the collection that the preset belongs to
+
+***
+
+# mintasset
+
+### Parameters:
+
+| Type           | Name               | Description                                           |
+|----------------|--------------------|-------------------------------------------------------|
+| name           | **authorized\_minter** | Account minting the asset                             |
+| uint32\_t      | **preset\_id**         | ID of the asset's parent preset                       |
+| name           | **new\_owner**         | Account that will own the minted asset                |
+| [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **immutable\_data**    | Data that can not be changed after creating the asset |
+| [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **mutable\_data**      | Data that can be changed after creating the asset     |
+
+### Description:
+
+Mints (creates) a new asset. The RAM cost is paid by _**\<authorized\_minter\>**_.
+
+### Required Authorization:
+
+_**\<authorized\_minter\>**_, who needs to be in the _authorized_accounts_ vector of the collection that the parent preset belongs to
+
+***
+
+# setassetdata
+
+### Parameters:
+
+| Type           | Name               | Description                     |
+|----------------|--------------------|---------------------------------|
+| name           | **authorized\_editor** | Account editing the asset       |
+| name           | **owner**              | Account owning the asset        |
+| uint64\_t      | **asset\_id**          | ID of the asset                 |
+| [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **new\_mutable\_data** | Data to set the mutable data to |
+
+### Description:
+
+Updates/ sets the mutable data of an asset.
+
+### Required Authorization:
+
+_**\<authorized\_editor\>**_, who needs to be in the _authorized_accounts_ vector of the collection that the asset's parent preset belongs to
+
+***
+
+# burnasset
+
+### Parameters:
+
+| Type      | Name      | Description              |
+|-----------|-----------|--------------------------|
+| name      | **owner**     | Account owning the asset |
+| uint64\_t | **asset\_id** | ID of the asset          |
+
+### Description:
+
+Burns (deletes) an asset. If there previously were core tokens backed for this asset, these core tokens are transferred to _**\<owner\>**_.
+
+**Note:** Burning an asset does not decrement the _issued_supply_ of the parent preset.
+
+### Required Authorization:
+
+_**\<owner\>**_
+
+***
+
+# transfer
+
+### Parameters:
+
+| Type              | Name       | Description                                    |
+|-------------------|------------|------------------------------------------------|
+| name              | **from**       | Account to transfer assets from            |
+| name              | **to**         | Account to transfer assets to              |
+| vector<uint64\_t> | **asset\_ids** | Vector of asset ids that are to be transferred |
+| string            | **memo**       | Memo attached to the transaction      |
+
+### Description:
+
+Transfers one or more assets from one account to another. If the recipient did not previously own any assets, the sender pays the **112 bytes** of RAM to create the recipient's scope in the assets table.
+
+**Note:** Both _**\<from\>**_ and _**\<to\>**_ are notified using _require_recipient()_.
+
+### Required Authorization:
+
+_**\<from\>**_
+
+***
+
+# createoffer
+
+### Parameters:
+
+| Type              | Name                  | Description                                                    |
+|-------------------|-----------------------|----------------------------------------------------------------|
+| name              | **sender**                | Account creating/ sending the offer                            |
+| name              | **recipient**             | Account receiving the offer                                    |
+| vector<uint64\_t> | **sender\_asset\_ids**    | Vector of asset ids that the sender will give to the recipient |
+| vector<uint64\_t> | **recipient\_asset\_ids** | Vector of asset ids that the recipient will give to the sender |
+| string            | **memo**                  | Memo attached to the trade offer                               |
+
+### Description:
+
+Creates a two sided trade offer, that _**\<recipient\>**_ can accept or decline. If the offer is accepted, the assets will automatically be transferred to the respective sides.
+
+**Note:** Both _**\<sender\>**_ and _**\<recipient\>**_ are notified using _require_recipient()_.
+
+**Note:** Only a single asset needs to be included in a trade offer. That means that offers with one side empty are possible.
+
+**Note:** An offer's validity is checked when they are created, but they are not automatically deleted when they become invalid (because one of the sides loses ownership of at least one of the items included in the offer).
+
+### Required Authorization:
+
+_**\<sender\>**_
+
+***
+
+# canceloffer
+
+### Parameters:
+
+| Type      | Name      | Description     |
+|-----------|-----------|-----------------|
+| uint64\_t | **offer\_id** | ID of the offer |
+
+### Description:
+
+Cancels (deletes) an offer.
+
+**Note:** Both the offer sender and recipient are notified using _require_recipient()_.
+
+### Required Authorization:
+
+Sender of the offer
+
+***
+
+# acceptoffer
+
+### Parameters:
+
+| Type      | Name      | Description     |
+|-----------|-----------|-----------------|
+| uint64\_t | **offer\_id** | ID of the offer |
+
+### Description:
+
+Accepts an offer. The assets included in the offer are automatically transferred to the respective sides.
+
+**Note:** Both the offer sender and recipient are notified using _require_recipient()_.
+
+### Required Authorization:
+
+Recipient of the offer
+
+***
+
+# declineoffer
+
+### Parameters:
+
+| Type      | Name      | Description     |
+|-----------|-----------|-----------------|
+| uint64\_t | **offer\_id** | ID of the offer |
+
+### Description:
+
+Declines (deletes) an offer.
+
+**Note:** Both the offer sender and recipient are notified using _require_recipient()_.
+
+### Required Authorization:
+
+Recipient of the offer
