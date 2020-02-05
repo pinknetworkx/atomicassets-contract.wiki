@@ -163,22 +163,22 @@ We want to deserialize the following byte vector:
 
 1. \
 1.a) Read a varint identifier \
-1.a.i) `05 = 0000 0101` -> highest bit is not set -> varint is complete = **5** \
+1.a.i) `05 = b 0000 0101` -> highest bit is not set -> varint is complete = **5** \
 1.b) Identifier 5 means attribute number 1 (0 based) -> we're reading a string \
 1.b.i) Read a varint string length \
-1.b.i.1) `04 = 0000 0100` -> highest bit is not set -> varint is complete = **4** \
+1.b.i.1) `04 = b 0000 0100` -> highest bit is not set -> varint is complete = **4** \
 1.b.ii) Read 4 chars = `50 61 75 6C` = "Paul" \
 **1.c) Attribute "name" is set with value "Paul"**
 2. \
 2.a) Read a varint identifier \
-2.a.i) `06 = 0000 0110` -> highest bit is not set -> varint is complete = **6** \
+2.a.i) `06 = b 0000 0110` -> highest bit is not set -> varint is complete = **6** \
 2.b) Identifier 6 means attribute number 2 (0 based) -> we're reading a uint64 vector\
 2.b.i) Read a varint vector length \
-1.b.i.1) `02 = 0000 0010` -> highest bit is not set -> varint is complete = **2** \
+1.b.i.1) `02 = b 0000 0010` -> highest bit is not set -> varint is complete = **2** \
 1.b.ii) Read 2 uint64 values \
-1.b.ii.1) `64 = 0110 0100` -> highest bit is not set -> varint is complete = **100** \
-1.b.ii.2) `E8 = 1110 1000` -> highest bit is set -> varint is not complete \
-1.b.ii.2) `07 = 0000 0111` -> highest bit is not set -> varint is complete \
-1.b.ii.2) combined value = `000 0111 ++ 110 1000` = `0011 1110 1000` = **1000** \
+1.b.ii.1) `64 = b 0110 0100` -> highest bit is not set -> varint is complete = **100** \
+1.b.ii.2) `E8 = b 1110 1000` -> highest bit is set -> varint is not complete \
+1.b.ii.2) `07 = b 0000 0111` -> highest bit is not set -> varint is complete \
+1.b.ii.2) combined value = `b 000 0111 ++ b 110 1000` = `b 0011 1110 1000` = **1000** \
 **2.c) Attribute "children" is set with value [100, 1000]**
 3. Reached the end of the byte vector, deserialization complete
