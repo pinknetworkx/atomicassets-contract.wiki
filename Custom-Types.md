@@ -15,7 +15,7 @@ fixed8/ fixed16/ fixed32/ fixed64
 float/ double/ string/ ipfs/ bool/ byte
 
 or any valid type followed by [] to describe a vector.
-nested arrays (e.g. uint64[][]) are not allowed
+nested vectors (e.g. uint64[][]) are not allowed
 ```
 
 
