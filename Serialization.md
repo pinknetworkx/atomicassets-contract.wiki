@@ -100,3 +100,85 @@ byte is an alias for fixed8.
 ## Serialization of Vectors
 
 Vectors are serialized by first storing the length of the vector (varint encoded) and then appending the serialized version of each of their elements.
+
+
+***
+
+
+# An Example
+
+## Example Format
+
+```c++
+[
+  {
+    name: "id",
+    type: "uint64"
+  },
+  {
+    name: "name",
+    type: "string"
+  },
+  {
+    name: "children",
+    type: "uint64[]"
+  }
+]
+```
+
+## Serialization
+
+We want to serialize the following data:
+
+```c++
+{
+  id: 300,
+  name: "Tom"
+}
+```
+
+We now loop through each of the 3 format lines:
+
+`serialized data: []`
+
+1) Is `id` defined in the data? **Yes** \
+1.a) Append the varint attribute identifier = `04` -> `serialized data: [04]` \
+1.b) Append the serialized uint64 \
+1.b.i) 300 --(varint)--> `[AC, 02]` -> `serialized data: [04 AC 02]`
+2) Is `name` defined in the data? **Yes** \
+2.a) Append the varint attribute identifier = `05` -> `serialized data: [04 AC 02 05]` \
+2.b) Append the serialized string \
+2.b.i) length = 3 --(varint)--> `[03]` -> `serialized data: [04 AC 02 05 03]` \
+2.b.i) "Tom" = `54 6F 6D` -> `serialized data: [04 AC 02 05 03 54 6F 6D]`
+3) Is `children` defined in the data? **No**
+
+`serialized data: [04 AC 02 05 03 54 6F 6D]`
+
+
+## Deserialization
+
+We want to deserialize the following byte vector:
+
+`[05 04 50 61 75 6C 06 02 64 E8 07]`
+
+1. \
+1.a) Read a varint identifier \
+1.a.i) `05 = 0000 0101` -> highest bit is not set -> varint is complete = **5** \
+1.b) Identifier 5 means attribute number 1 (0 based) -> we're reading a string \
+1.b.i) Read a varint string length \
+1.b.i.1) `04 = 0000 0100` -> highest bit is not set -> varint is complete = **4** \
+1.b.ii) Read 4 chars = `50 61 75 6C` = "Paul" \
+**1.c) Attribute "name" is set with value "Paul"**
+2. \
+2.a) Read a varint identifier \
+2.a.i) `06 = 0000 0110` -> highest bit is not set -> varint is complete = **6** \
+2.b) Identifier 6 means attribute number 2 (0 based) -> we're reading a uint64 vector\
+2.b.i) Read a varint vector length \
+1.b.i.1) `02 = 0000 0010` -> highest bit is not set -> varint is complete = **2** \
+1.b.ii) Read 2 uint64 values \
+1.b.ii.1) `64 = 0110 0100` -> highest bit is not set -> varint is complete = **100** \
+1.b.ii.2) `E8 = 1110 1000` -> highest bit is set -> varint is not complete \
+1.b.ii.2) `07 = 0000 0111` -> highest bit is not set -> varint is complete \
+1.b.ii.2) combined value = `000 0111 ++ 110 1000` = `0011 1110 1000` = **1000** \
+**2.c) Attribute "children" is set with value [100, 1000]**
+3. Reached the end of the byte vector, deserialization complete
