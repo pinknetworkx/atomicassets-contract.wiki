@@ -62,3 +62,41 @@ vector<uint8_t> main(vector<FORMAT> format_lines, ATTRIBUTE_MAP data) {
 
 Data is serialized in the order of the respective [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s within a schemes format. Attributes that are not defined within the provided [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) is skipped completely and does not take up any space. \
 Ahead of a serialized attribute, there is a varint encoded identifier. This identifier is dependent on the position of the attribute within the format vector. Because the identifiers 0-3 are reserved, the first attribute has identifier 4.
+
+## Serialization of specific types
+
+### int8/ int16/ int32/ int64
+
+Integers are first [zig-zag encoded](https://gist.github.com/mfuerstenau/ba870a29e16536fdbaba#file-zigzag-encoding-readme) and then stored as varints.
+
+### uint8/ uint16/ uint32/ uint64
+
+Unsigned Integers are stored as varints.
+
+### fixed8/ fixed16/ fixed32/ fixed64
+
+The fixed type is an alias for uint, but not stored as varints but instead as a fixed size in little endian order.
+
+### float/ double
+
+Floats and Doubles are stored as their 4/ 8 byte raw representation.
+
+### strings
+
+Strings are treated as if they were character vectors. Therefore, at first the varint encoded length of the string is stored, followed by the characters.
+
+### ipfs
+
+The IPFS type is passed as a Base58 encoded string to the contract. It is then decoded to a byte vector, which like all vectors is serialized by first storing the varint encoded length of the vector, followed by the bytes.
+
+### bool
+
+Bools are stored as a single byte with the value 1 if the bool is true and 0 if it is false.
+
+### byte
+
+byte is an alias for fixed8.
+
+## Serialization of Vectors
+
+Vectors are serialized by first storing the length of the vector (varint encoded) and then appending the serialized version of each of their elements.
