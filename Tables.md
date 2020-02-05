@@ -58,7 +58,7 @@
 # offers
 **(Single Scope: atomicassets)**
 
-**Note:** An offer's validity is checked when they are created, but they are not automatically deleted when they become invalid (because one of the sides loses ownership of at least one of the items included in the offer).
+**Note:** An offer's validity is checked when it is created, but it is not automatically deleted when it becomes invalid (because one of the sides loses ownership of at least one of the items included in the offer).
 
 | Type              | Name                  | Description                                                    |
 |-------------------|-----------------------|----------------------------------------------------------------|
