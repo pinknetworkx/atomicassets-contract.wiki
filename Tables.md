@@ -38,8 +38,8 @@
 | name             | **collection\_name**            | Collection that this preset and any child assets belong to                                                            |
 | bool             | **transferable**                | Determines if child assets are transferable                                                                           |
 | bool             | **burnable**                    | Determines if child assets are burnable                                                                               |
-| vector<uint8\_t> | **max\_supply**                 | Empty vector if there is no max supply\. [Varint](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization#varint) encoded maximum amount of child assets that can be minted otherwise\. |
-| vector<uint8\_t> | **issued\_supply**              | Empty vector if there is no max supply\. [Varint](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization#varint) encoded amount of child assets that have been minted so far\.         |
+| vector<uint8\_t> | **max\_supply**                 | Empty vector if there is no max supply\. [Byte Vector](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization#integer-as-byte-array) encoded maximum amount of child assets that can be minted otherwise\. |
+| vector<uint8\_t> | **issued\_supply**              | Empty vector if there is no max supply\. [Byte Vector](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization#integer-as-byte-array) encoded amount of child assets that have been minted so far\.         |
 | vector<uint8\_t> | **immutable\_serialized\_data** | [Serialized data](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization#data-serialization) that can not be changed after creating the preset                                                     |
 | vector<uint8\_t> | **mutable\_serialized\_data**   | [Serialized data](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization#data-serialization) that can be changed after creating the preset                                                         |
 
