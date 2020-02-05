@@ -7,6 +7,18 @@ struct FORMAT {
 };
 ```
 
+Valid types are:
+```
+int8/ int16/ int32/ int64
+uint8/ uint16/ uint32/ uint64
+fixed8/ fixed16/ fixed32/ fixed64
+float/ double/ string/ ipfs/ bool/ byte
+
+or any valid type followed by [] to describe an array.
+nested arrays (e.g. uint64[][]) are not allowed
+```
+
+
 **FORMAT** is a struct with a name and type value, needed for [serialization](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization).
 
 To pass it to nodes/ eosjs, use the following format: `{"name": "MYNAME", "type": "MYTYPE"}`
