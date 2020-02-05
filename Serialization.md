@@ -3,7 +3,7 @@
 The custom data serialization is one of the core features of AtomicAssets. It is inspired by Google's **Protobuf** and is saved as a byte vector (_vector<uint8_t>_) to the blockchain. \
 It is expected to save between **30-80% of RAM** for the majority of asset collections compared to traditional methods like using JSON strings.
 
-## Schemes
+# Schemes
 
 Each preset (and thus also each asset) references a scheme that is used for serialization. A scheme describes the format of the data that can be serialized and is essential to the serialization. In practice, each scheme stores a vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format) types, each of which describes a single attribute that can be serialized. A scheme can be extended by adding more [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s to the vector, but previously added [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s can never be removed to ensure that any data serialized with a previous version of a scheme can still be deserialized with the new version.
 
@@ -28,15 +28,15 @@ or any valid type followed by [] to describe a vector.
 nested vectors (e.g. uint64[][]) are not allowed
 ```
 
-## How does the serialization work
+# How does the serialization work
 
-### Prerequisites
+## Prerequisites
 
 Just like with Protobuf, to understand the AtomicAssets serialization it is important to first understand **Varints** (Variable size integers). Check out the Protobuf docs for that [here](https://developers.google.com/protocol-buffers/docs/encoding#varints).
 
 The data to be serialized is passed to the smart contract as an [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map), which maps attribute names to their values.
 
-### Pseudo Algorithm
+## Pseudo Algorithm
 
 ```c++
 vector<uint8_t> main(vector<FORMAT> format_lines, ATTRIBUTE_MAP data) {
@@ -58,7 +58,7 @@ vector<uint8_t> main(vector<FORMAT> format_lines, ATTRIBUTE_MAP data) {
 }
 ```
 
-### Explanation:
+## Explanation:
 
 Data is serialized in the order of the respective [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s within a schemes format. Attributes that are not defined within the provided [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) is skipped completely and does not take up any space. \
 Ahead of a serialized attribute, there is a varint encoded identifier. This identifier is dependent on the position of the attribute within the format vector. Because the identifiers 0-3 are reserved, the first attribute has identifier 4.
