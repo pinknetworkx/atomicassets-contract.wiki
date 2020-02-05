@@ -1,15 +1,64 @@
 # Data Serialization
 
-# Integer as Byte Array
+The custom data serialization is one of the core features of AtomicAssets. It is inspired by Google's **Protobuf** and is saved as a byte vector (_vector<uint8_t>_) to the blockchain. \
+It is expected to save between **30-80% of RAM** for the majority of asset collections compared to traditional methods like using JSON strings.
 
-In the [presets](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#presets) table, _max\_supply_ and _issued\_supply_ are stored as byte vectors, despite them actually representing 64 bit unsigned integers. This is done in an effort to save on RAM costs, especially considering that we expect the majority of presets not to have any _max\_supply_ at all.
+## Schemes
 
-The encoding is simple; A uint64 is looked at as 8 bytes, and these 8 bytes are pushed to the byte vector, starting with the lowest value byte. Trailing zero bytes are however not stored. For example
+Each preset (and thus also each asset) references a scheme that is used for serialization. A scheme describes the format of the data that can be serialized and is essential to the serialization. In practice, each scheme stores a vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format) types, each of which describes a single attribute that can be serialized. A scheme can be extended by adding more [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s to the vector, but previously added [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s can never be removed to ensure that any data serialized with a previous version of a scheme can still be deserialized with the new version.
 
-**100** = `00 00 00 00 00 00 00 64` -> `[64]` = **[100]**
+**FORMAT** is a struct with a name and type value. The FORMAT names need to be unique within a given scheme.
 
-**1000** = `00 00 00 00 00 00 03 E8` -> `[E8, 03]` = **[232, 3]**
+```c++
+struct FORMAT {
+  std::string name;
+  std::string type;
+};
+```
 
-**4294967296** = `00 00 00 01 00 00 00 00` -> `[00, 00, 00, 00, 01]` = **[0, 0, 0, 0, 1]**
+Valid types are:
 
-As vectors (of length < 128) only cost one byte of RAM on top of that data cost, using this kind of encoding will only cost one more byte than using an integer type, and will save RAM costs in the vast majority of cases where the _max_supply_ is either 0 or relatively low.
+```
+int8/ int16/ int32/ int64
+uint8/ uint16/ uint32/ uint64
+fixed8/ fixed16/ fixed32/ fixed64
+float/ double/ string/ ipfs/ bool/ byte
+
+or any valid type followed by [] to describe a vector.
+nested vectors (e.g. uint64[][]) are not allowed
+```
+
+## How does the serialization work
+
+### Prerequisites
+
+Just like with Protobuf, to understand the AtomicAssets serialization it is important to first understand **Varints** (Variable size integers). Check out the Protobuf docs for that [here](https://developers.google.com/protocol-buffers/docs/encoding#varints).
+
+The data to be serialized is passed to the smart contract as an [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map), which maps attribute names to their values.
+
+### Pseudo Algorithm
+
+```c++
+vector<uint8_t> main(vector<FORMAT> format_lines, ATTRIBUTE_MAP data) {
+   
+   serialized_data = empty uint8_t vector
+   //0-3 are reserved for possible later extensions
+   identifier = 4
+   
+   For each line in format_lines {
+      If line.name is defined in data {
+         Append varint(identifier) to serialized_data
+         linedata = data[line.name]
+         Append serialize(linedata, line.type)
+      }
+      identifier += 1
+   }
+   
+   return serialized_data
+}
+```
+
+### Explanation:
+
+Data is serialized in the order of the respective [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s within a schemes format. Attributes that are not defined within the provided [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) is skipped completely and does not take up any space. \
+Ahead of a serialized attribute, there is a varint encoded identifier. This identifier is dependent on the position of the attribute within the format vector. Because the identifiers 0-3 are reserved, the first attribute has identifier 4.
