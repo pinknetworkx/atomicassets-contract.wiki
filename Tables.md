@@ -1,3 +1,13 @@
+* [schemes](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#schemes)
+* [collections](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#collections)
+* [presets](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#presets)
+* [assets](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#assets)
+* [offers](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#offers)
+* [config](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#config)
+* [tokenconfigs](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#tokenconfigs)
+
+***
+
 # schemes
 **(Single Scope: atomicassets)**
 
