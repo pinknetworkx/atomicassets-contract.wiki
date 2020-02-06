@@ -14,8 +14,6 @@
 
 [Structure](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Structure)
 
-[Serialization](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization)
-
 [Offers](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Offers)
 
 [Notifications](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Notifications)
@@ -23,6 +21,8 @@
 [Backing core tokens](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Backing-core-tokens)
 
 ***
+
+[Serialization](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization)
 
 [Custom Types](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types)
 
