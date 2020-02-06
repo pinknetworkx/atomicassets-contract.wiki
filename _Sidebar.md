@@ -21,3 +21,9 @@
 [Notifications](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Notifications)
 
 [Backing core tokens](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Backing-core-tokens)
+
+***
+
+[Custom Types](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types)
+
+[Data Precedence](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Data-Precedence)
