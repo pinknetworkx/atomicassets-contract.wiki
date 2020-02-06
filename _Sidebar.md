@@ -12,6 +12,12 @@
 
 ***
 
+[Structure](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Structure)
+
+[Serialization](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization)
+
 [Offers](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Offers)
 
-[Structure](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Structure)
+[Notifications](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Notifications)
+
+[Backing core tokens](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Backing-core-tokens)
