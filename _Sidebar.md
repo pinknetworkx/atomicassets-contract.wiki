@@ -18,7 +18,7 @@
 
 [Notifications](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Notifications)
 
-[Backing core tokens](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Backing-core-tokens)
+[Backing Core Tokens](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Backing-Core-Tokens)
 
 ***
 
