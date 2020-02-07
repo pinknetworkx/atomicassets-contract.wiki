@@ -51,7 +51,7 @@
 | uint64\_t        | **id**                          | Unique auto incrementing id \(starting with 2^40\)                  |
 | uint32\_t        | **preset\_id**                  | ID of the parent preset                                             |
 | name             | **ram\_payer**                  | Account that currently pays for the RAM of this table entry         |
-| asset            | **backed\_core\_tokens**        | Quantity of core tokens that are backed to this asset \([More Info](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Backing-core-tokens)\) |
+| uint64_t         | **backed\_core\_amount**        | Amount of core tokens that are backed to this asset. Only the amount of the asset is stored, so e.g. for EOS (which has 4 decimal places), 10000 represents 1 EOS \([More Info](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Backing-core-tokens)\) |
 | vector<uint8\_t> | **immutable\_serialized\_data** | [Serialized data](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization#data-serialization) that can not be changed after creating the asset    |
 | vector<uint8\_t> | **mutable\_serialized\_data**   | [Serialized data](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization#data-serialization) that can be changed after creating the asset        |
 
