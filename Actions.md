@@ -13,7 +13,7 @@
   * [addnotifyacc](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#addnotifyacc)
   * [remnotifyacc](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#remnotifyacc)
 * **Preset actions**
-  * [createpre](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#createpre)
+  * [createpreset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#createpreset)
   * [setpredata](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#setpredata)
 * **Asset actions**
   * [mintasset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#mintasset)
@@ -235,7 +235,7 @@ Author of the collection
 
 ***
 
-# createpre
+# createpreset
 
 ### Parameters:
 
