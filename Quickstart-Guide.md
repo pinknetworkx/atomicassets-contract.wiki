@@ -21,9 +21,9 @@ Since each asset needs to belong to a collection, you should now create one usin
 
 In cases where you might want to create a lot of different assets that do not share any similar data, it is recommended to create a preset that is not containing any data, and then referencing this empty preset.
 
-You can create a preset using the [createpre](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#createpre) action. Make sure to reference the scheme and collection you previously created in this action. On top of the mutable and immutable data, you can also choose if the assets of this preset you be transferable or burnable and you could set a maximum supply of assets that can be created within the preset (0 if you don't want a max supply).
+You can create a preset using the [createpreset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#createpreset) action. Make sure to reference the scheme and collection you previously created in this action. On top of the mutable and immutable data, you can also choose if the assets of this preset you be transferable or burnable and you could set a maximum supply of assets that can be created within the preset (0 if you don't want a max supply).
 
-After sending the transaction including the **createpre** action, check out the transaction in a block explorer like [bloks.io](https://bloks.io/). In the _Traces_ section, you will see a **lognewpreset** action. This action includes the parameter **preset\_id**, which is what you will have to reference when minting an asset belonging to this preset.
+After sending the transaction including the **createpreset** action, check out the transaction in a block explorer like [bloks.io](https://bloks.io/). In the _Traces_ section, you will see a **lognewpreset** action. This action includes the parameter **preset\_id**, which is what you will have to reference when minting an asset belonging to this preset.
 
 ## 4. Minting an asset
 
