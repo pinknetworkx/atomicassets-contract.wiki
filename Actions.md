@@ -128,6 +128,7 @@ Author of the scheme.
 | name           | **collection\_name**     | Name of the collection                                                                                         |
 | vector<name>   | **authorized\_accounts** | Vector of account names that are authorized to create/ edit both presets and assets of this collection             |
 | vector<name>   | **notify\_accounts**     | Vector of accounts that will get notified of any actions related to this collection \([More Info](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Notifications)\)                  |
+| bool           | **allow\_notify**        | If this is set to false, it won't be possible to add accounts to the _notify\_accounts_ vector. This solves the problem of _notify\_accounts_ theoretically being able to block transfers by making the transactions throw, at the expense of notifications.                |
 | [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **data**                 | Data that the collection is initialized with, to be serialized with the _collection\_format_ specified in the config table |
 
 ### Description:
