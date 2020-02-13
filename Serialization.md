@@ -28,6 +28,8 @@ or any valid type followed by [] to describe a vector.
 nested vectors (e.g. uint64[][]) are not allowed
 ```
 
+Also, the FORMAT `{"name": "name", "type": "string"}` needs to be present in every scheme.
+
 # How does the serialization work
 
 ## Prerequisites
