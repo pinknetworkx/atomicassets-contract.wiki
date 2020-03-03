@@ -1,3 +1,5 @@
+Note: This is not being used in the current version of the code.
+
 # Integer as Byte Array
 
 In the [presets](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#presets) table, _max\_supply_ and _issued\_supply_ are stored as byte vectors, despite them actually representing 64 bit unsigned integers. This is done in an effort to save on RAM costs, especially considering that we expect the majority of presets not to have any _max\_supply_ at all.
