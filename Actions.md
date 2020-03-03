@@ -2,9 +2,6 @@
   * [init](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#init)
   * [admincoledit](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#admincoledit)
   * [setversion](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#setversion)
-* **Scheme actions**
-  * [createscheme](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#createscheme)
-  * [extendscheme](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#extendscheme)
 * **Collection actions**
   * [createcol](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#createcol)
   * [setcoldata](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#setcoldata)
@@ -12,9 +9,13 @@
   * [remcolauth](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#remcolauth)
   * [addnotifyacc](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#addnotifyacc)
   * [remnotifyacc](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#remnotifyacc)
+  * [setmarketfee](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#setmarketfee)
+  * [forbidnotify](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#forbidnotify)
+* **Scheme actions**
+  * [createscheme](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#createscheme)
+  * [extendscheme](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#extendscheme)
 * **Preset actions**
   * [createpreset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#createpreset)
-  * [setpredata](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#setpredata)
 * **Asset actions**
   * [mintasset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#mintasset)
   * [setassetdata](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#setassetdata)
@@ -79,45 +80,6 @@ Updates the version in the [tokenconfigs](https://github.com/eosio-standards-wg/
 
 ***
 
-# createscheme
-
-### Parameters:
-
-| Type           | Name           | Description                                                                                                                         |
-|----------------|----------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| name           | **author**         | Account that creates this scheme and can later extend the format                                                                |
-| name           | **scheme\_name**   | Name of the scheme                                                                                                              |
-| vector<[FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)> | **scheme\_format** | Vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s that the scheme is initialized with\. Each [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format) describes one attribute that can be serialized by this scheme\. |
-
-### Description:
-
-Creates a new scheme. Scheme names must be unique, so no other scheme with the name _**\<scheme\_name\>**_ can exist. Schemes also can't have the name of an account that exists on the blockchain, except if the action has the authorization of that account.
-
-### Required Authorization:
-
-_**\<author\>**_
-
-***
-
-# extendscheme
-
-### Parameters:
-
-| Type           | Name                      | Description                                                                                                                    |
-|----------------|---------------------------|--------------------------------------------------------------------------------------------------------------------------------|
-| name           | **scheme\_name**              | Scheme to extend                                                                                               |
-| vector<[FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)> | **scheme\_format\_extension** | Vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s that the scheme is extended by\. Each FORMAT describes one attribute that can be serialized by this scheme\. |
-
-### Description:
-
-Extends the format of an existing scheme.
-
-### Required Authorization:
-
-Author of the scheme.
-
-***
-
 # createcol
 
 ### Parameters:
@@ -126,9 +88,10 @@ Author of the scheme.
 |----------------|----------------------|--------------------------------------------------------------------------------------------------------------------|
 | name           | **author**               | Account that creates the collections and can later modify it                                                   |
 | name           | **collection\_name**     | Name of the collection                                                                                         |
+| bool           | **allow\_notify**        | If this is set to false, it won't be possible to add accounts to the _notify\_accounts_ vector. This solves the problem of _notify\_accounts_ theoretically being able to block transfers by making the transactions throw, at the expense of notifications.                |
 | vector<name>   | **authorized\_accounts** | Vector of account names that are authorized to create/ edit both presets and assets of this collection             |
 | vector<name>   | **notify\_accounts**     | Vector of accounts that will get notified of any actions related to this collection \([More Info](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Notifications)\)                  |
-| bool           | **allow\_notify**        | If this is set to false, it won't be possible to add accounts to the _notify\_accounts_ vector. This solves the problem of _notify\_accounts_ theoretically being able to block transfers by making the transactions throw, at the expense of notifications.                |
+| double         | **market\_fee**          | 	3rd party marketplaces are encouraged to take this fee out of every asset sale of this collection and make it available to the collection's author                                                                                         |
 | [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **data**                 | Data that the collection is initialized with, to be serialized with the _collection\_format_ specified in the config table |
 
 ### Description:
@@ -236,6 +199,85 @@ Author of the collection
 
 ***
 
+# setmarketfee
+
+### Parameters:
+
+| Type           | Name                | Description                                                            |
+|----------------|---------------------|------------------------------------------------------------------------|
+| name           | **collection\_name**    | Name of the collection                                             |
+| double         | **market\_fee**         | New market\_fee of the collection |
+
+### Description:
+
+Sets the market\_fee of a collection. 3rd party marketplaces are encouraged to take this fee out of every asset sale of this collection and make it available to the collection's author.
+
+### Required Authorization:
+
+Author of the collection
+
+***
+
+# forbidnotify
+
+### Parameters:
+
+| Type           | Name                | Description                                                            |
+|----------------|---------------------|------------------------------------------------------------------------|
+| name           | **collection\_name**    | Name of the collection                                             |
+
+### Description:
+
+Sets the _allow\_notify_ value of a collection to false if it has previously been true. Only possible if the _notify_accounts_ vector of the collection is empty.
+
+### Required Authorization:
+
+Author of the collection
+
+***
+
+# createscheme
+
+### Parameters:
+
+| Type           | Name           | Description                                                                                                                         |
+|----------------|----------------|-------------------------------------------------------------------------------------------------------------------------------------|
+| name           | **authorized_creator** | Account createing this scheme                                                                |
+| name           | **collection\_name**   | Name of the collection that this scheme belongs to                                                                                                              |
+| name           | **scheme\_name**   | Name of the scheme                                                                                                              |
+| vector<[FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)> | **scheme\_format** | Vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s that the scheme is initialized with\. Each [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format) describes one attribute that can be serialized by this scheme\. |
+
+### Description:
+
+Creates a new scheme. Scheme names must be unique within the parent collection. Schemes also can't have the name of an account that exists on the blockchain, except if the action has the authorization of that account.
+
+### Required Authorization:
+
+_**\<authorized\_creator\>**_, who needs to be in the _authorized_accounts_ vector of the collection that the scheme belongs to
+
+***
+
+# extendscheme
+
+### Parameters:
+
+| Type           | Name                      | Description                                                                                                                    |
+|----------------|---------------------------|--------------------------------------------------------------------------------------------------------------------------------|
+| name           | **authorized_editor** | Account editing / extending this scheme                                                                |
+| name           | **collection\_name**   | Name of the collection that the scheme belongs to                                                                                                              |
+| name           | **scheme\_name**              | Scheme to extend                                                                                               |
+| vector<[FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)> | **scheme\_format\_extension** | Vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s that the scheme is extended by\. Each FORMAT describes one attribute that can be serialized by this scheme\. |
+
+### Description:
+
+Extends the format of an existing scheme.
+
+### Required Authorization:
+
+_**\<authorized\_editor\>**_, who needs to be in the _authorized_accounts_ vector of the collection that the scheme belongs to
+
+***
+
 # createpreset
 
 ### Parameters:
@@ -243,11 +285,11 @@ Author of the collection
 | Type           | Name                | Description                                                                                   |
 |----------------|---------------------|-----------------------------------------------------------------------------------------------|
 | name           | **authorized\_creator** | Account creating the preset                                                                  |
-| name           | **scheme\_name**        | Scheme that is used for data serialization for this preset and any child assets               |
 | name           | **collection\_name**    | Collection this preset and any child assets belong to                                         |
+| name           | **scheme\_name**        | Scheme that is used for data serialization for this preset and any child assets               |
 | bool           | **transferable**        | Determines if child assets are transferable                                                   |
 | bool           | **burnable**            | Determines if child assets are burnable                                                       |
-| uint64\_t      | **max\_supply**         | Maximum amount of child assets that this preset can mint\. 0 if there should not be a maximum |
+| uint32\_t      | **max\_supply**         | Maximum amount of child assets that this preset can mint\. 0 if there should not be a maximum |
 | [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **immutable\_data**     | Data that can not be changed after creating the preset                                        |
 | [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **mutable\_data**       | Data that can not be changed after creating the preset                                        |
 
@@ -262,26 +304,6 @@ _**\<authorized\_creator\>**_, who needs to be in the _authorized_accounts_ vect
 
 ***
 
-# setpredata
-
-### Parameters:
-
-| Type           | Name               | Description                     |
-|----------------|--------------------|---------------------------------|
-| name           | **authorized\_editor** | Account editing the preset      |
-| uint32\_t      | **preset\_id**         | ID of the preset to edit        |
-| ATTRIBUTE\_MAP | **new\_mutable\_data** | Data to set the mutable data to |
-
-### Description:
-
-Updates/ sets the mutable data of a preset.
-
-### Required Authorization:
-
-_**\<authorized\_editor\>**_, who needs to be in the _authorized_accounts_ vector of the collection that the preset belongs to
-
-***
-
 # mintasset
 
 ### Parameters:
@@ -289,7 +311,9 @@ _**\<authorized\_editor\>**_, who needs to be in the _authorized_accounts_ vecto
 | Type           | Name               | Description                                           |
 |----------------|--------------------|-------------------------------------------------------|
 | name           | **authorized\_minter** | Account minting the asset                             |
-| uint32\_t      | **preset\_id**         | ID of the asset's parent preset                       |
+| name           | **collection\_name** | Collection that the asset belongs to                             |
+| name           | **scheme\_name** | Scheme that the asset belongs to                             |
+| int32\_t      | **preset\_id**          | ID of the preset referenced, or -1 if no preset is referenced                       |
 | name           | **new\_owner**         | Account that will own the minted asset                |
 | [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **immutable\_data**    | Data that can not be changed after creating the asset |
 | [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **mutable\_data**      | Data that can be changed after creating the asset     |
