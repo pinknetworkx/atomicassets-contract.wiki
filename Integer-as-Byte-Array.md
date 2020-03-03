@@ -1,4 +1,4 @@
-Note: This is not being used in the current version of the code.
+**Note: This is not being used in the current version of the code.**
 
 # Integer as Byte Array
 
