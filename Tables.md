@@ -1,5 +1,5 @@
-* [schemes](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#schemes)
 * [collections](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#collections)
+* [schemes](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#schemes)
 * [presets](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#presets)
 * [assets](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#assets)
 * [offers](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#offers)
