@@ -1,5 +1,7 @@
 # Data Precedence
 
-Each asset references a preset. Both the asset itself and the referenced preset have an immutable and a mutable data field. These field can define the same attributes multiple times, in which case firstly **asset data > preset data** and secondly **immutable data > mutable data**.
+Assets have both an immutable and a mutable data field. These field can define the same attributes multiple times, in which case **immutable data > mutable data**.
 
-So overall, it's **immutable asset > mutable asset > immutable preset > mutable preset**.
+Asset can also reference a preset. Presets only have immutable data. If the preset and the asset define the same attribute multiple times, it's **preset data > asset data**
+
+So overall, it's **immutable preset > immutable asset > mutable asset**.
