@@ -35,7 +35,9 @@ ACTION logtransfer(
 ACTION logmint(
   name minter,
   uint64_t asset_id,
-  uint32_t preset_id,
+  name collection_name,
+  name scheme_name,
+  int32_t preset_id,
   name new_owner
 );
 ```
@@ -63,9 +65,10 @@ ACTION logbackasset(
 
 ```c++
 ACTION setassetdata(
-  name editor,
+  name authorized_editor,
+  name owner,
   uint64_t asset_id,
-  name new_owner
+  ATTRIBUTE_MAP new_mutable_data
 );
 ```
 
@@ -73,24 +76,13 @@ ACTION setassetdata(
 
 ```c++
 ACTION lognewpreset(
-  uint32_t preset_id;
+  int32_t preset_id;
   name authorized_creator,
-  name scheme_name,
   name collection_name,
+  name scheme_name,
   bool transferable,
   bool burnable,
-  uint64_t max_supply,
-  ATTRIBUTE_MAP immutable_data,
-  ATTRIBUTE_MAP mutable_data
-);
-```
-
-## setpredata
-
-```c++
-ACTION setpredata(
-  name authorized_editor,
-  uint32_t preset_id,
-  ATTRIBUTE_MAP new_mutable_data
+  uint32_t max_supply,
+  ATTRIBUTE_MAP immutable_data
 );
 ```
