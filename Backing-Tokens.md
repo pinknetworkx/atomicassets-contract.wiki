@@ -1,12 +1,14 @@
 # Backing Tokens
 
-AtomicAssets allows anyone to back assets with core tokens (depending on the blockchain, e.g. EOS/ WAX/ LNX). This will indefinitely link the core tokens to the asset, and they can only be freed by burning the asset itself. This also means that unburnable assets cannot be backed.
+AtomicAssets allows anyone to back assets with tokens. A blockchain's core token is supported by default (e.g. WAX / LNX / EOS), but support for more tokens can be added without breaking changes. This will indefinitely link the tokens to the asset, and they can only be freed by burning the asset itself. This also means that unburnable assets cannot be backed.
 
 By backing an asset, it is given an intrinsic minimum value, because users know that they could always burn their asset to receive the backed core tokens.
 
 ## How to back an asset
 
-To back an asset, you need to transfer the core token to the **atomicassets** account with a memo of the following format:
+When backing an asset for the first time with a certain token, you first need to call the [backsymbol action](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#backsymbol) to add a zero value asset to the _backed\_tokens_ vector of the asset. This has to do with the way RAM costs work.
+
+After that, you need to transfer the core token to the **atomicassets** account with a memo of the following format:
 
 `back_asset <asset owner> <asset id>`
 
@@ -16,7 +18,7 @@ If the memo has an invalid format or the owner/ asset id combination does not ex
 
 ## Checking how much an asset is backed with
 
-In the [assets table](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#assets), there is a field called _**backed_core_tokens**_, which can be checked for every asset.
+In the [assets table](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#assets), there is a field called _**backed_tokens**_, which can be checked for every asset.
 
 ## Freeing the backed tokens
 
