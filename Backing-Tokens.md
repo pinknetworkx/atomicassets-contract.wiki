@@ -1,4 +1,4 @@
-# Backing Core Tokens
+# Backing Tokens
 
 AtomicAssets allows anyone to back assets with core tokens (depending on the blockchain, e.g. EOS/ WAX/ LNX). This will indefinitely link the core tokens to the asset, and they can only be freed by burning the asset itself. This also means that unburnable assets cannot be backed.
 
