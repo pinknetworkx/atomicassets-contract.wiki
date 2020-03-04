@@ -19,6 +19,7 @@
 * **Asset actions**
   * [mintasset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#mintasset)
   * [setassetdata](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#setassetdata)
+  * [backsymbol](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#backsymbol)
   * [burnasset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#burnasset)
 * **Transfer/ Offer actions**
   * [transfer](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#transfer)
@@ -346,6 +347,30 @@ Updates/ sets the mutable data of an asset.
 ### Required Authorization:
 
 _**\<authorized\_editor\>**_, who needs to be in the _authorized_accounts_ vector of the collection that the asset's parent preset belongs to
+
+***
+
+# backsymbol
+
+### Parameters:
+
+| Type           | Name               | Description                     |
+|----------------|--------------------|---------------------------------|
+| name           | **ram\_payer**         | Account paying for the RAM of the asset       |
+| name           | **owner**              | Account owning the asset        |
+| uint64\_t      | **asset\_id**          | ID of the asset                 |
+| symbol         | **symbol\_to\_announce** | Symbol that is added to the asset's _backed\_tokens_ vector  |
+
+### Description:
+
+Adds a zero value asset with the specified symbol to the backed_tokens vector of an asset.
+Because adding something to a vector increases the RAM required, this can't be done directly in the receipt of a transfer action. Therefore, using this action, a zero value asset is first added to the asset (taking up more RAM than before) so that then in the transfer action meant to back tokens to the asset, this zero value asset can be modified instead of having to add a new one.
+
+[More Info on backing tokens](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Backing-tokens)
+
+### Required Authorization:
+
+_**\<ram\_payer\>**_
 
 ***
 
