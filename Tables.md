@@ -34,7 +34,7 @@
 
 | Type             | Name                        | Description                                                                                                           |
 |------------------|-----------------------------|-----------------------------------------------------------------------------------------------------------------------|
-| uint32\_t        | **id**                          | Unique auto incrementing id                                                                                           |
+| uint32\_t        | **preset\_id**                  | Unique auto incrementing id                                                                                           |
 | name             | **collection\_name**            | Collection that this preset and any child assets belong to                                                            |
 | name             | **scheme\_name**                | Scheme that is used for data serialization for this preset and any child assets                                       |
 | bool             | **transferable**                | Determines if child assets are transferable                                                                           |
@@ -48,9 +48,9 @@
 
 | Type             | Name                        | Description                                                         |
 |------------------|-----------------------------|---------------------------------------------------------------------|
-| uint64\_t        | **id**                          | Unique auto incrementing id \(starting with 2^40\)                  |
-| name             | **collection_name**             | Collection that this asset belongs to                              |
-| name             | **scheme_name**                 | Scheme that this asset belongs to                                  |
+| uint64\_t        | **asset\_id**                    | Unique auto incrementing id \(starting with 2^40\)                  |
+| name             | **collection\_name**             | Collection that this asset belongs to                              |
+| name             | **scheme\_name**                 | Scheme that this asset belongs to                                  |
 | uint32\_t        | **preset\_id**                  | ID of the parent preset\. 0 if no preset is referenced\.                                             |
 | name             | **ram\_payer**                  | Account that currently pays for the RAM of this table entry         |
 | vector<asset>    | **backed\_tokens**              | Vector of tokens that have been backed to this asset \([More Info](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Backing-tokens)\) |
@@ -64,7 +64,7 @@
 
 | Type              | Name                  | Description                                                    |
 |-------------------|-----------------------|----------------------------------------------------------------|
-| uint64\_t         | **id**                    | Unique auto incrementing id                                    |
+| uint64\_t         | **offer\_id**                    | Unique auto incrementing id                                    |
 | name              | **offer\_sender**         | Account name of the offer sender \(creator\)                   |
 | name              | **offer\_recipient**      | Account name of the offer recipient                            |
 | vector<uint64\_t> | **sender\_asset\_ids**    | Vector of asset ids that the sender will give to the recipient |
@@ -79,6 +79,7 @@
 | uint64\_t      | **asset\_counter**     | ID that the next asset created will have                                                                                                   |
 | uint64\_t      | **offer\_counter**     | ID that the next offer created will have                                                                                                   |
 | vector<[FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)> | **collection\_format** | Vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s that are used to serialize collection data\. Each [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format) describes one attribute that can be serialized by this scheme\. |
+| vector<[TOKEN](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#token)>      | **supported\_tokens**     | A vector that includes all tokens that can be backed to assets                                                                                                   |
 
 # tokenconfigs
 **Singleton**
