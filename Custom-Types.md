@@ -1,6 +1,17 @@
 # FORMAT
 
 ```c++
+struct TOKEN {
+  name token_contract;
+  symbol token_symbol;
+};
+```
+
+***
+
+# FORMAT
+
+```c++
 struct FORMAT {
   std::string name;
   std::string type;
