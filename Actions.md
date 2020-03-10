@@ -2,6 +2,7 @@
   * [init](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#init)
   * [admincoledit](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#admincoledit)
   * [setversion](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#setversion)
+  * [addconftoken](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#addconftoken)
 * **Collection actions**
   * [createcol](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#createcol)
   * [setcoldata](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#setcoldata)
@@ -74,6 +75,25 @@ Adds one or more lines are added to the _collection_format_ value in the config 
 ### Description:
 
 Updates the version in the [tokenconfigs](https://github.com/eosio-standards-wg/tokenconfigs) table.
+
+### Required Authorization:
+
+**atomicassets** account.
+
+***
+
+# addconftoken
+
+### Parameters:
+
+| Type           | Name                | Description                                                            |
+|----------------|---------------------|------------------------------------------------------------------------|
+| name           | **token\_contract** | Contract that the token is stored in                     |
+| symbol         | **token\_symbol**   | Symbol of the token                                      |
+
+### Description:
+
+Adds a new [TOKEN](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#token) to the _supported\_tokens_ vector in the config, which then makes it possible to back assets with the specified token.
 
 ### Required Authorization:
 
