@@ -42,14 +42,22 @@ ACTION logmint(
 );
 ```
 
-## burnasset
+## logburnasset
 
 ```c++
-ACTION burnasset(
+ACTION logburnasset(
   name owner,
-  uint64_t asset_id
+  uint64_t asset_id,
+  name collection_name,
+  name scheme_name,
+  int32_t preset_id,
+  vector<asset> backed_tokens,
+  vector<uint8_t> immutable_serialized_data,
+  vector<uint8_t> mutable_serialized_data
 );
 ```
+
+All the asset's data is also copied in the parameters, because smart contracts will only be notified after the asset has already been deleted and would therefore not be able to retrieve this data.
 
 ## logbackasset
 
