@@ -69,16 +69,18 @@ ACTION logbackasset(
 );
 ```
 
-## setassetdata
+## logsetdata
 
 ```c++
-ACTION setassetdata(
-  name authorized_editor,
+ACTION logsetdata(
   name owner,
   uint64_t asset_id,
-  ATTRIBUTE_MAP new_mutable_data
+  vector<uint8_t> old_serialized_data,
+  ATTRIBUTE_MAP new_data
 );
 ```
+
+The _old\_serialized\_data_ is also included because it would otherwise not be accessible to the smart contracts notified.
 
 ## lognewpreset
 
