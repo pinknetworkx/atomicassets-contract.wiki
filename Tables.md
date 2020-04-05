@@ -3,6 +3,7 @@
 * [presets](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#presets)
 * [assets](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#assets)
 * [offers](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#offers)
+* [balances](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#balances)
 * [config](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#config)
 * [tokenconfigs](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#tokenconfigs)
 
@@ -70,6 +71,16 @@
 | vector<uint64\_t> | **sender\_asset\_ids**    | Vector of asset ids that the sender will give to the recipient |
 | vector<uint64\_t> | **recipient\_asset\_ids** | Vector of asset ids that the recipient will give to the sender |
 | string            | **memo**                  | A memo that can be used to attach messages to trade offers     |
+
+# balances
+**(Single Scope: atomicassets)**
+
+**Note:** The tokens that can be deposited to the balance are defined in the _supported\_tokens_ field of the [config](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#config) singleton.
+
+| Type              | Name                  | Description                                                     |
+|-------------------|-----------------------|-----------------------------------------------------------------|
+| name              | **owner**                 | Account of the owner                                        |
+| vector\<asset\>   | **quantities**            | vector containing the assets that were deposited by _owner_ |
 
 # config
 **Singleton**
