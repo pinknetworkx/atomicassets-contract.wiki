@@ -20,7 +20,9 @@
 * **Asset actions**
   * [mintasset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#mintasset)
   * [setassetdata](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#setassetdata)
-  * [backsymbol](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#backsymbol)
+  * [announcedepo](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#announcedepo)
+  * [withdraw](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#withdraw)
+  * [backasset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#backasset)
   * [burnasset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#burnasset)
 * **Transfer/ Offer actions**
   * [transfer](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#transfer)
@@ -370,27 +372,72 @@ _**\<authorized\_editor\>**_, who needs to be in the _authorized_accounts_ vecto
 
 ***
 
-# backsymbol
+# announcedepo
 
 ### Parameters:
 
 | Type           | Name               | Description                     |
 |----------------|--------------------|---------------------------------|
-| name           | **ram\_payer**         | Account paying for the RAM of the asset       |
 | name           | **owner**              | Account owning the asset        |
-| uint64\_t      | **asset\_id**          | ID of the asset                 |
-| symbol         | **symbol\_to\_announce** | Symbol that is added to the asset's _backed\_tokens_ vector  |
+| symbol         | **symbol\_to\_announce** | Symbol that is added to the _quantities_ vector in the owner's [balances](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#balances) table row |
 
 ### Description:
 
-Adds a zero value asset with the specified symbol to the backed_tokens vector of an asset.
-Because adding something to a vector increases the RAM required, this can't be done directly in the receipt of a transfer action. Therefore, using this action, a zero value asset is first added to the asset (taking up more RAM than before) so that then in the transfer action meant to back tokens to the asset, this zero value asset can be modified instead of having to add a new one.
+Adds a zero value asset with the specified symbol to the _quantities_ vector in the _owner_'s [balances](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#balances) table row. If no [balances](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Tables#balances) table row exists for the _owner_, a new one is created.
+
+Because doing this costs RAM, this can't be done directly in the receipt of a transfer action. Therefore, using this action, a zero value asset is first added to _owner_'s balance (taking up more RAM than before) so that then in the transfer action meant to deposit tokens, this zero value asset can be modified instead of having to add a new one.
+
+**Note:** To pass a symbol to eosio as a string, use the following format: \<precision\>,\<symbol\_code\>
+
+So for example: "8,WAX"
+
+### Required Authorization:
+
+_**\<owner\>**_
+
+***
+
+# withdraw
+
+### Parameters:
+
+| Type           | Name               | Description                     |
+|----------------|--------------------|---------------------------------|
+| name           | **owner**              | Account owning the asset        |
+| asset          | **quantity\_to\_withdraw** | Quantity to withdraw from the _owner_'s balance |
+
+### Description:
+
+Withdraws tokens that have previously been deposited. Ideally, this shouldn't have to be used if you only deposit tokens as required when backing assets.
+
+### Required Authorization:
+
+_**\<owner\>**_
+
+***
+
+# backasset
+
+### Parameters:
+
+| Type           | Name               | Description                     |
+|----------------|--------------------|---------------------------------|
+| name           | **payer**          | Account paying for the tokens that are backed        |
+| asset          | **asset\_owner**   | Owner of the asset that gets backed |
+| asset          | **asset\_id**      | ID of the asset that gets backed |
+| asset          | **back\_quantity** | Quantity (token) that the asset is backed with |
+
+### Description:
+
+Backs an asset with a fungible token. The _back\_quantity_ is deducted from _payer_'s balance.
+
+After the asset is backed, _payer_ also pays for the full RAM cost of the asset.
 
 [More Info on backing tokens](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Backing-tokens)
 
 ### Required Authorization:
 
-_**\<ram\_payer\>**_
+_**\<payer\>**_
 
 ***
 
