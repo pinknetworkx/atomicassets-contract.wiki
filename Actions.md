@@ -314,7 +314,7 @@ _**\<authorized\_editor\>**_, who needs to be in the _authorized_accounts_ vecto
 | bool           | **burnable**            | Determines if child assets are burnable                                                       |
 | uint32\_t      | **max\_supply**         | Maximum amount of child assets that this preset can mint\. 0 if there should not be a maximum |
 | [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **immutable\_data**     | Data that can not be changed after creating the preset                                        |
-| [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **mutable\_data**       | Data that can not be changed after creating the preset                                        |
+| [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **mutable\_data**       | Data that can be changed after creating the preset                                        |
 
 
 ### Description:
