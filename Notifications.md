@@ -22,8 +22,7 @@ ACTION logtransfer(
   name from,
   name to,
   vector<uint64_t> asset_ids,
-  string memo,
-  name scope_payer
+  string memo
 );
 ```
 
