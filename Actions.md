@@ -339,6 +339,7 @@ _**\<authorized\_creator\>**_, who needs to be in the _authorized_accounts_ vect
 | name           | **new\_owner**         | Account that will own the minted asset                |
 | [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **immutable\_data**    | Data that can not be changed after creating the asset |
 | [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **mutable\_data**      | Data that can be changed after creating the asset     |
+| vector\<asset\> | **quantities\_to\_back** | Vector of tokens that should be [backed to the asset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Backing-Tokens). This functionality is equivalent to minting the asset and then calling the [backasset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#backasset) action for each of the tokens to back.                             |
 
 ### Description:
 
