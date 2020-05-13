@@ -31,12 +31,11 @@
 | vector<[FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)> | **format**       | Vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s\. Each [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format) describes one attribute that can be serialized by this scheme\. |
 
 # presets
-**(Single Scope: atomicassets)**
+**(Scope: \<collection_name\>)**
 
 | Type             | Name                        | Description                                                                                                           |
 |------------------|-----------------------------|-----------------------------------------------------------------------------------------------------------------------|
 | uint32\_t        | **preset\_id**                  | Unique auto incrementing id                                                                                           |
-| name             | **collection\_name**            | Collection that this preset and any child assets belong to                                                            |
 | name             | **scheme\_name**                | Scheme that is used for data serialization for this preset and any child assets                                       |
 | bool             | **transferable**                | Determines if child assets are transferable                                                                           |
 | bool             | **burnable**                    | Determines if child assets are burnable                                                                               |
@@ -88,6 +87,7 @@
 | Type           | Name               | Description                                                                                                                                |
 |----------------|--------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
 | uint64\_t      | **asset\_counter**     | ID that the next asset created will have                                                                                                   |
+| int32\_t       | **preset\_counter**    | ID that the next preset created will have                                                                                                   |
 | uint64\_t      | **offer\_counter**     | ID that the next offer created will have                                                                                                   |
 | vector<[FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)> | **collection\_format** | Vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s that are used to serialize collection data\. Each [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format) describes one attribute that can be serialized by this scheme\. |
 | vector<[TOKEN](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#token)>      | **supported\_tokens**     | A vector that includes all tokens that can be backed to assets                                                                                                   |
