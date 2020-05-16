@@ -30,6 +30,7 @@
   * [canceloffer](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#canceloffer)
   * [acceptoffer](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#acceptoffer)
   * [declineoffer](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#declineoffer)
+  * [payofferram](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#payofferram)
 
 
 
@@ -570,3 +571,22 @@ Declines (deletes) an offer.
 ### Required Authorization:
 
 Recipient of the offer
+
+***
+
+# payofferram
+
+### Parameters:
+
+| Type      | Name      | Description     |
+|-----------|-----------|-----------------|
+| name      | **payer**     | account who will pay for the RAM |
+| uint64\_t | **offer\_id** | ID of the offer |
+
+### Description:
+
+Pays for the RAM cost of an offer. The intended purpose for this is to allow dapps to pay for the RAM of offers of their users.
+
+### Required Authorization:
+
+_**\<payer\>**_
