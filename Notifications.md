@@ -32,12 +32,15 @@ ACTION logtransfer(
 
 ```c++
 ACTION logmint(
-  name minter,
   uint64_t asset_id,
+  name authorized_minter,
   name collection_name,
   name scheme_name,
   int32_t preset_id,
-  name new_owner
+  name new_asset_owner,
+  ATTRIBUTE_MAP immutable_data,
+  ATTRIBUTE_MAP mutable_data,
+  vector<asset> tokens_to_back
 );
 ```
 
@@ -45,14 +48,15 @@ ACTION logmint(
 
 ```c++
 ACTION logburnasset(
-  name owner,
+  name asset_owner,
   uint64_t asset_id,
   name collection_name,
   name scheme_name,
   int32_t preset_id,
   vector<asset> backed_tokens,
-  vector<uint8_t> immutable_serialized_data,
-  vector<uint8_t> mutable_serialized_data
+  ATTRIBUTE_MAP old_immutable_data,
+  ATTRIBUTE_MAP old_mutable_data,
+  name asset_ram_payer
 );
 ```
 
@@ -62,9 +66,9 @@ All the asset's data is also copied in the parameters, because smart contracts w
 
 ```c++
 ACTION logbackasset(
-  name owner,
+  name asset_owner,
   uint64_t asset_id,
-  asset back_quantity;
+  asset backed_token;
 );
 ```
 
@@ -72,14 +76,14 @@ ACTION logbackasset(
 
 ```c++
 ACTION logsetdata(
-  name owner,
+  name asset_owner,
   uint64_t asset_id,
-  vector<uint8_t> old_serialized_data,
+  ATTRIBUTE_MAP old_data,
   ATTRIBUTE_MAP new_data
 );
 ```
 
-The _old\_serialized\_data_ is also included because it would otherwise not be accessible to the smart contracts notified.
+The _old\_data_ is also included because it would otherwise not be accessible to the smart contracts notified.
 
 ## lognewpreset
 
