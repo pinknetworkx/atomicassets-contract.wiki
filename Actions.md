@@ -337,10 +337,10 @@ _**\<authorized\_creator\>**_, who needs to be in the _authorized_accounts_ vect
 | name           | **collection\_name** | Collection that the asset belongs to                             |
 | name           | **scheme\_name** | Scheme that the asset belongs to                             |
 | int32\_t      | **preset\_id**          | ID of the preset referenced, or -1 if no preset is referenced                       |
-| name           | **new\_owner**         | Account that will own the minted asset                |
+| name           | **new\_asset\_owner**         | Account that will own the minted asset                |
 | [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **immutable\_data**    | Data that can not be changed after creating the asset |
 | [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **mutable\_data**      | Data that can be changed after creating the asset     |
-| vector\<asset\> | **quantities\_to\_back** | Vector of tokens that should be [backed to the asset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Backing-Tokens). This functionality is equivalent to minting the asset and then calling the [backasset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#backasset) action for each of the tokens to back.                             |
+| vector\<asset\> | **tokens\_to\_back** | Vector of tokens that should be [backed to the asset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Backing-Tokens). This functionality is equivalent to minting the asset and then calling the [backasset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#backasset) action for each of the tokens to back.                             |
 
 ### Description:
 
@@ -405,7 +405,7 @@ _**\<owner\>**_
 | Type           | Name               | Description                     |
 |----------------|--------------------|---------------------------------|
 | name           | **owner**              | Account owning the asset        |
-| asset          | **quantity\_to\_withdraw** | Quantity to withdraw from the _owner_'s balance |
+| asset          | **token\_to\_withdraw** | Token to withdraw from the _owner_'s balance |
 
 ### Description:
 
@@ -426,7 +426,7 @@ _**\<owner\>**_
 | name           | **payer**          | Account paying for the tokens that are backed        |
 | asset          | **asset\_owner**   | Owner of the asset that gets backed |
 | asset          | **asset\_id**      | ID of the asset that gets backed |
-| asset          | **back\_quantity** | Quantity (token) that the asset is backed with |
+| asset          | **token\_to\back** | Token that the asset is backed with |
 
 ### Description:
 
@@ -448,7 +448,7 @@ _**\<payer\>**_
 
 | Type      | Name      | Description              |
 |-----------|-----------|--------------------------|
-| name      | **owner**     | Account owning the asset |
+| name      | **asset\_owner** | Account owning the asset |
 | uint64\_t | **asset\_id** | ID of the asset          |
 
 ### Description:
