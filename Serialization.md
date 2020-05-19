@@ -3,11 +3,11 @@
 The custom data serialization is one of the core features of AtomicAssets. It is inspired by Google's **Protobuf** and is saved as a byte vector (_vector<uint8_t>_) to the blockchain. \
 It is expected to save between **30-80% of RAM** for the majority of asset collections compared to traditional methods like using JSON strings.
 
-# Schemes
+# Schemas
 
-Each preset (and thus also each asset) references a scheme that is used for serialization. A scheme describes the format of the data that can be serialized and is essential to the serialization. In practice, each scheme stores a vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format) types, each of which describes a single attribute that can be serialized. A scheme can be extended by adding more [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s to the vector, but previously added [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s can never be removed to ensure that any data serialized with a previous version of a scheme can still be deserialized with the new version.
+Each template and each asset references a schema that is used for serialization. A schema describes the format of the data that can be serialized and is essential to the serialization. In practice, each schema stores a vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format) types, each of which describes a single attribute that can be serialized. A schema can be extended by adding more [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s to the vector, but previously added [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s can never be removed to ensure that any data serialized with a previous version of a schema can still be deserialized with the new version.
 
-**FORMAT** is a struct with a name and type value. The FORMAT names need to be unique within a given scheme.
+**FORMAT** is a struct with a name and type value. The FORMAT names need to be unique within a given schema.
 
 ```c++
 struct FORMAT {
@@ -28,7 +28,7 @@ or any valid type followed by [] to describe a vector.
 nested vectors (e.g. uint64[][]) are not allowed
 ```
 
-Also, the FORMAT `{"name": "name", "type": "string"}` needs to be present in every scheme.
+Also, the FORMAT `{"name": "name", "type": "string"}` needs to be present in every schema.
 
 # How does the serialization work
 
@@ -62,7 +62,7 @@ vector<uint8_t> main(vector<FORMAT> format_lines, ATTRIBUTE_MAP data) {
 
 ## Explanation:
 
-Data is serialized in the order of the respective [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s within a schemes format. Attributes that are not defined within the provided [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) is skipped completely and does not take up any space. \
+Data is serialized in the order of the respective [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s within a schemas format. Attributes that are not defined within the provided [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) is skipped completely and does not take up any space. \
 Ahead of a serialized attribute, there is a varint encoded identifier. This identifier is dependent on the position of the attribute within the format vector. Because the identifiers 0-3 are reserved, the first attribute has identifier 4.
 
 ## Serialization of specific types
