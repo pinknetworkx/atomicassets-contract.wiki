@@ -81,7 +81,7 @@ Note that the int/ uint types do not have a "_**\_t**_" suffix like they do in C
 typedef std::map<std::string, ATOMIC_ATTRIBUTE> ATTRIBUTE_MAP;
 ```
 
-**FORMAT** is a map that maps strings to [ATOMIC_ATTRIBUTE](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#atomic_attrbiute)s, which is used to store all the data for an asset/ preset that is then [serialized](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization) and stored.
+**FORMAT** is a map that maps strings to [ATOMIC_ATTRIBUTE](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#atomic_attrbiute)s, which is used to store all the data for an asset/ template that is then [serialized](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization) and stored.
 
 To pass maps to nodes/ eosjs, use the following format: `[{"key": MYKEY, value: MYVALUE}, ...]`. For this map, keys are strings and values are variants, so for example:
 
