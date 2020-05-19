@@ -15,8 +15,9 @@
 * **Schema actions**
   * [createschema](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#createschema)
   * [extendschema](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#extendschema)
-* **Preset actions**
-  * [createpreset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#createpreset)
+* **Template actions**
+  * [createtempl](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#createtempl)
+  * [locktemplate](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#locktemplate)
 * **Asset actions**
   * [mintasset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#mintasset)
   * [setassetdata](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#setassetdata)
@@ -113,7 +114,7 @@ Adds a new [TOKEN](https://github.com/pinknetworkx/atomicassets-contracts/wiki/C
 | name           | **author**               | Account that creates the collections and can later modify it                                                   |
 | name           | **collection\_name**     | Name of the collection                                                                                         |
 | bool           | **allow\_notify**        | If this is set to false, it won't be possible to add accounts to the _notify\_accounts_ vector. This solves the problem of _notify\_accounts_ theoretically being able to block transfers by making the transactions throw, at the expense of notifications.                |
-| vector<name>   | **authorized\_accounts** | Vector of account names that are authorized to create/ edit both presets and assets of this collection             |
+| vector<name>   | **authorized\_accounts** | Vector of account names that are authorized to create/ edit both templates and assets of this collection             |
 | vector<name>   | **notify\_accounts**     | Vector of accounts that will get notified of any actions related to this collection \([More Info](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Notifications)\)                  |
 | double         | **market\_fee**          | 	3rd party marketplaces are encouraged to take this fee out of every asset sale of this collection and make it available to the collection's author                                                                                         |
 | [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **data**                 | Data that the collection is initialized with, to be serialized with the _collection\_format_ specified in the config table |
@@ -273,7 +274,7 @@ Author of the collection
 
 ### Description:
 
-Creates a new schema. Schema names must be unique within the parent collection. Schemata also can't have the name of an account that exists on the blockchain, except if the action has the authorization of that account.
+Creates a new schema. Schema names must be unique within the parent collection. Schemas also can't have the name of an account that exists on the blockchain, except if the action has the authorization of that account.
 
 ### Required Authorization:
 
@@ -302,28 +303,49 @@ _**\<authorized\_editor\>**_, who needs to be in the _authorized_accounts_ vecto
 
 ***
 
-# createpreset
+# createtempl
 
 ### Parameters:
 
 | Type           | Name                | Description                                                                                   |
 |----------------|---------------------|-----------------------------------------------------------------------------------------------|
-| name           | **authorized\_creator** | Account creating the preset                                                                  |
-| name           | **collection\_name**    | Collection this preset and any child assets belong to                                         |
-| name           | **schema\_name**        | Schema that is used for data serialization for this preset and any child assets               |
+| name           | **authorized\_creator** | Account creating the template                                                                  |
+| name           | **collection\_name**    | Collection this template and any child assets belong to                                         |
+| name           | **schema\_name**        | Schema that is used for data serialization for this template and any child assets               |
 | bool           | **transferable**        | Determines if child assets are transferable                                                   |
 | bool           | **burnable**            | Determines if child assets are burnable                                                       |
-| uint32\_t      | **max\_supply**         | Maximum amount of child assets that this preset can mint\. 0 if there should not be a maximum |
-| [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **immutable\_data**     | Data that can not be changed after creating the preset                                        |
+| uint32\_t      | **max\_supply**         | Maximum amount of child assets that this template can mint\. 0 if there should not be a maximum |
+| [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **immutable\_data**     | Data that can not be changed after creating the template                                        |
 
 
 ### Description:
 
-Creates a new preset.
+Creates a new template.
 
 ### Required Authorization:
 
 _**\<authorized\_creator\>**_, who needs to be in the _authorized_accounts_ vector of the specified collection
+
+***
+
+# locktemplate
+
+### Parameters:
+
+| Type           | Name                      | Description                                                                                                                    |
+|----------------|---------------------------|--------------------------------------------------------------------------------------------------------------------------------|
+| name           | **authorized_editor** | Account locking the template                                                                |
+| name           | **collection\_name**   | Name of the collection that the template belongs to                                                                                                              |
+| uint32_t       | **template\_id**      | ID of the template                                                                                               |
+
+
+### Description:
+
+Locks a template, by setting its _max\_supply_ to the current _issued\_supply_, which means that no further assets of this template can be minted
+
+### Required Authorization:
+
+_**\<authorized\_editor\>**_, who needs to be in the _authorized_accounts_ vector of the collection that the template belongs to
 
 ***
 
@@ -336,7 +358,7 @@ _**\<authorized\_creator\>**_, who needs to be in the _authorized_accounts_ vect
 | name           | **authorized\_minter** | Account minting the asset                             |
 | name           | **collection\_name** | Collection that the asset belongs to                             |
 | name           | **schema\_name** | Schema that the asset belongs to                             |
-| int32\_t      | **preset\_id**          | ID of the preset referenced, or -1 if no preset is referenced                       |
+| int32\_t      | **template\_id**          | ID of the template referenced, or -1 if no template is referenced                       |
 | name           | **new\_asset\_owner**         | Account that will own the minted asset                |
 | [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **immutable\_data**    | Data that can not be changed after creating the asset |
 | [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **mutable\_data**      | Data that can be changed after creating the asset     |
@@ -348,7 +370,7 @@ Mints (creates) a new asset. The RAM cost is paid by _**\<authorized\_minter\>**
 
 ### Required Authorization:
 
-_**\<authorized\_minter\>**_, who needs to be in the _authorized_accounts_ vector of the collection that the parent preset belongs to
+_**\<authorized\_minter\>**_, who needs to be in the _authorized_accounts_ vector of the collection that the parent template belongs to
 
 ***
 
@@ -369,7 +391,7 @@ Updates/ sets the mutable data of an asset.
 
 ### Required Authorization:
 
-_**\<authorized\_editor\>**_, who needs to be in the _authorized_accounts_ vector of the collection that the asset's parent preset belongs to
+_**\<authorized\_editor\>**_, who needs to be in the _authorized_accounts_ vector of the collection that the asset's parent template belongs to
 
 ***
 
@@ -455,7 +477,7 @@ _**\<payer\>**_
 
 Burns (deletes) an asset. If there previously were core tokens backed for this asset, these core tokens are transferred to _**\<owner\>**_.
 
-**Note:** Burning an asset does not decrement the _issued_supply_ of the parent preset.
+**Note:** Burning an asset does not decrement the _issued_supply_ of the parent template.
 
 ### Required Authorization:
 
