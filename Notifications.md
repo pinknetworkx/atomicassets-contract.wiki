@@ -35,8 +35,8 @@ ACTION logmint(
   uint64_t asset_id,
   name authorized_minter,
   name collection_name,
-  name scheme_name,
-  int32_t preset_id,
+  name schema_name,
+  int32_t template_id,
   name new_asset_owner,
   ATTRIBUTE_MAP immutable_data,
   ATTRIBUTE_MAP mutable_data,
@@ -51,8 +51,8 @@ ACTION logburnasset(
   name asset_owner,
   uint64_t asset_id,
   name collection_name,
-  name scheme_name,
-  int32_t preset_id,
+  name schema_name,
+  int32_t template_id,
   vector<asset> backed_tokens,
   ATTRIBUTE_MAP old_immutable_data,
   ATTRIBUTE_MAP old_mutable_data,
@@ -85,14 +85,14 @@ ACTION logsetdata(
 
 The _old\_data_ is also included because it would otherwise not be accessible to the smart contracts notified.
 
-## lognewpreset
+## lognewtempl
 
 ```c++
-ACTION lognewpreset(
-  int32_t preset_id;
+ACTION lognewtempl(
+  int32_t template_id;
   name authorized_creator,
   name collection_name,
-  name scheme_name,
+  name schema_name,
   bool transferable,
   bool burnable,
   uint32_t max_supply,
