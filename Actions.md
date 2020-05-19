@@ -12,9 +12,9 @@
   * [remnotifyacc](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#remnotifyacc)
   * [setmarketfee](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#setmarketfee)
   * [forbidnotify](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#forbidnotify)
-* **Scheme actions**
-  * [createscheme](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#createscheme)
-  * [extendscheme](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#extendscheme)
+* **Schema actions**
+  * [createschema](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#createschema)
+  * [extendschema](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#extendschema)
 * **Preset actions**
   * [createpreset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#createpreset)
 * **Asset actions**
@@ -260,45 +260,45 @@ Author of the collection
 
 ***
 
-# createscheme
+# createschema
 
 ### Parameters:
 
 | Type           | Name           | Description                                                                                                                         |
 |----------------|----------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| name           | **authorized_creator** | Account createing this scheme                                                                |
-| name           | **collection\_name**   | Name of the collection that this scheme belongs to                                                                                                              |
-| name           | **scheme\_name**   | Name of the scheme                                                                                                              |
-| vector<[FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)> | **scheme\_format** | Vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s that the scheme is initialized with\. Each [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format) describes one attribute that can be serialized by this scheme\. |
+| name           | **authorized_creator** | Account createing this schema                                                                |
+| name           | **collection\_name**   | Name of the collection that this schema belongs to                                                                                                              |
+| name           | **schema\_name**   | Name of the schema                                                                                                              |
+| vector<[FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)> | **schema\_format** | Vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s that the schema is initialized with\. Each [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format) describes one attribute that can be serialized by this schema\. |
 
 ### Description:
 
-Creates a new scheme. Scheme names must be unique within the parent collection. Schemes also can't have the name of an account that exists on the blockchain, except if the action has the authorization of that account.
+Creates a new schema. Schema names must be unique within the parent collection. Schemata also can't have the name of an account that exists on the blockchain, except if the action has the authorization of that account.
 
 ### Required Authorization:
 
-_**\<authorized\_creator\>**_, who needs to be in the _authorized_accounts_ vector of the collection that the scheme belongs to
+_**\<authorized\_creator\>**_, who needs to be in the _authorized_accounts_ vector of the collection that the schema belongs to
 
 ***
 
-# extendscheme
+# extendschema
 
 ### Parameters:
 
 | Type           | Name                      | Description                                                                                                                    |
 |----------------|---------------------------|--------------------------------------------------------------------------------------------------------------------------------|
-| name           | **authorized_editor** | Account editing / extending this scheme                                                                |
-| name           | **collection\_name**   | Name of the collection that the scheme belongs to                                                                                                              |
-| name           | **scheme\_name**              | Scheme to extend                                                                                               |
-| vector<[FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)> | **scheme\_format\_extension** | Vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s that the scheme is extended by\. Each FORMAT describes one attribute that can be serialized by this scheme\. |
+| name           | **authorized_editor** | Account editing / extending this schema                                                                |
+| name           | **collection\_name**   | Name of the collection that the schema belongs to                                                                                                              |
+| name           | **schema\_name**              | Schema to extend                                                                                               |
+| vector<[FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)> | **schema\_format\_extension** | Vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s that the schema is extended by\. Each FORMAT describes one attribute that can be serialized by this schema\. |
 
 ### Description:
 
-Extends the format of an existing scheme.
+Extends the format of an existing schema.
 
 ### Required Authorization:
 
-_**\<authorized\_editor\>**_, who needs to be in the _authorized_accounts_ vector of the collection that the scheme belongs to
+_**\<authorized\_editor\>**_, who needs to be in the _authorized_accounts_ vector of the collection that the schema belongs to
 
 ***
 
@@ -310,7 +310,7 @@ _**\<authorized\_editor\>**_, who needs to be in the _authorized_accounts_ vecto
 |----------------|---------------------|-----------------------------------------------------------------------------------------------|
 | name           | **authorized\_creator** | Account creating the preset                                                                  |
 | name           | **collection\_name**    | Collection this preset and any child assets belong to                                         |
-| name           | **scheme\_name**        | Scheme that is used for data serialization for this preset and any child assets               |
+| name           | **schema\_name**        | Schema that is used for data serialization for this preset and any child assets               |
 | bool           | **transferable**        | Determines if child assets are transferable                                                   |
 | bool           | **burnable**            | Determines if child assets are burnable                                                       |
 | uint32\_t      | **max\_supply**         | Maximum amount of child assets that this preset can mint\. 0 if there should not be a maximum |
@@ -335,7 +335,7 @@ _**\<authorized\_creator\>**_, who needs to be in the _authorized_accounts_ vect
 |----------------|--------------------|-------------------------------------------------------|
 | name           | **authorized\_minter** | Account minting the asset                             |
 | name           | **collection\_name** | Collection that the asset belongs to                             |
-| name           | **scheme\_name** | Scheme that the asset belongs to                             |
+| name           | **schema\_name** | Schema that the asset belongs to                             |
 | int32\_t      | **preset\_id**          | ID of the preset referenced, or -1 if no preset is referenced                       |
 | name           | **new\_asset\_owner**         | Account that will own the minted asset                |
 | [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **immutable\_data**    | Data that can not be changed after creating the asset |
