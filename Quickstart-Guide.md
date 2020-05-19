@@ -12,20 +12,20 @@ Since each asset needs to belong to a collection, you should create one using th
 
 ## 2. Creating a schema
 
-Assets and Presets use a custom data serialization, and for that to work, you need a [schema](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Structure#schemas). A schema contains a vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s, each of which describes an attribute that your assets will later be able to have.
+Assets and Templates use a custom data serialization, and for that to work, you need a [schema](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Structure#schemas). A schema contains a vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s, each of which describes an attribute that your assets will later be able to have.
 
 Use the [createschema](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#createschema) action to create a schema, and include all the attributes that you want your assets to be able to have in the **schema_format** parameter. You can however still extend the format later using the [extendschema](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#extendschema) action.
 
-## 3. (Optional) Creating a preset
+## 3. (Optional) Creating a template
 
-**Presets are optional. If you want to get started quickly, feel free to ignore them for now and skip to Step 4.**
+**Templates are optional. If you want to get started quickly, feel free to ignore them for now and skip to Step 4.**
 
-[Presets](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Structure#presets)' main purpose is to save RAM costs by storing data that is duplicate in a lot of similar assets only once. If you for example planned to create a collection of car collectibles, you might decide to create a preset for each car brand, which you then wouldn't have to store in each individual asset anymore.
+[Templates](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Structure#templates)' main purpose is to save RAM costs by storing data that is duplicate in a lot of similar assets only once. If you for example planned to create a collection of car collectibles, you might decide to create a template for each car brand, which you then wouldn't have to store in each individual asset anymore.
 
-You can create a preset using the [createpreset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#createpreset) action. Make sure to reference the schema and collection you previously created in this action. On top of the immutable data, you can also choose if the assets of this preset should be transferable or burnable and you could set a maximum supply of assets that can be created within the preset (0 if you don't want a max supply).
+You can create a template using the [createtempl](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#createtempl) action. Make sure to reference the schema and collection you previously created in this action. On top of the immutable data, you can also choose if the assets of this template should be transferable or burnable and you could set a maximum supply of assets that can be created within the template (0 if you don't want a max supply).
 
-After sending the transaction including the **createpreset** action, check out the transaction in a block explorer like [bloks.io](https://bloks.io/). In the _Traces_ section, you will see a **lognewpreset** action. This action includes the parameter **preset\_id**, which is what you will have to reference when minting an asset belonging to this preset.
+After sending the transaction including the **createtempl** action, check out the transaction in a block explorer like [bloks.io](https://bloks.io/). In the _Traces_ section, you will see a **lognewtempl** action. This action includes the parameter **template\_id**, which is what you will have to reference when minting an asset belonging to this template.
 
 ## 4. Minting an asset
 
-You can now mint your first asset using the [mintasset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#mintasset) action. If you created a preset in Step 3, enter the _preset\_id_ that you got from the last step, otherwise enter **-1** in the preset_id parameter.
+You can now mint your first asset using the [mintasset](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#mintasset) action. If you created a template in Step 3, enter the _template\_id_ that you got from the last step, otherwise enter **-1** in the template_id parameter.
