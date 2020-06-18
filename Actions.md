@@ -448,7 +448,7 @@ _**\<owner\>**_
 | name           | **payer**          | Account paying for the tokens that are backed        |
 | asset          | **asset\_owner**   | Owner of the asset that gets backed |
 | asset          | **asset\_id**      | ID of the asset that gets backed |
-| asset          | **token\_to\back** | Token that the asset is backed with |
+| asset          | **token\_to\_back** | Token that the asset is backed with |
 
 ### Description:
 
