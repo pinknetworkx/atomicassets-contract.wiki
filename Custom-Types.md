@@ -1,14 +1,3 @@
-# TOKEN
-
-```c++
-struct TOKEN {
-  name token_contract;
-  symbol token_symbol;
-};
-```
-
-***
-
 # FORMAT
 
 ```c++
