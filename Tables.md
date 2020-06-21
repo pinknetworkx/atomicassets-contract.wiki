@@ -70,6 +70,7 @@
 | vector<uint64\_t> | **sender\_asset\_ids**    | Vector of asset ids that the sender will give to the recipient |
 | vector<uint64\_t> | **recipient\_asset\_ids** | Vector of asset ids that the recipient will give to the sender |
 | string            | **memo**                  | A memo that can be used to attach messages to trade offers     |
+| name              | **ram\_payer**            | The account paying for the RAM of this table row              |
 
 # balances
 **(Single Scope: atomicassets)**
