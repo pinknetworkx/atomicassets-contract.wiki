@@ -91,7 +91,7 @@
 | int32\_t       | **template\_counter**    | ID that the next template created will have                                                                                                   |
 | uint64\_t      | **offer\_counter**     | ID that the next offer created will have                                                                                                   |
 | vector<[FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)> | **collection\_format** | Vector of [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format)s that are used to serialize collection data\. Each [FORMAT](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#format) describes one attribute that can be serialized by this schema\. |
-| vector<[TOKEN](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#token)>      | **supported\_tokens**     | A vector that includes all tokens that can be backed to assets                                                                                                   |
+| vector<extended\_symbol>      | **supported\_tokens**     | A vector that includes all tokens that can be deposited and backed to assets                                                                                                   |
 
 # tokenconfigs
 **Singleton**
