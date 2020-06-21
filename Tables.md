@@ -35,7 +35,7 @@
 
 | Type             | Name                        | Description                                                                                                           |
 |------------------|-----------------------------|-----------------------------------------------------------------------------------------------------------------------|
-| uint32\_t        | **template\_id**                  | Unique auto incrementing id                                                                                           |
+| int32\_t        | **template\_id**                  | Unique auto incrementing id                                                                                           |
 | name             | **schema\_name**                | Schema that is used for data serialization for this template and any child assets                                       |
 | bool             | **transferable**                | Determines if child assets are transferable                                                                           |
 | bool             | **burnable**                    | Determines if child assets are burnable                                                                               |
@@ -51,7 +51,7 @@
 | uint64\_t        | **asset\_id**                    | Unique auto incrementing id \(starting with 2^40\)                  |
 | name             | **collection\_name**             | Collection that this asset belongs to                              |
 | name             | **schema\_name**                 | Schema that this asset belongs to                                  |
-| uint32\_t        | **template\_id**                  | ID of the parent template\. 0 if no template is referenced\.                                             |
+| int32\_t         | **template\_id**                  | ID of the parent template\. -1 if no template is referenced\.                                             |
 | name             | **ram\_payer**                  | Account that currently pays for the RAM of this table entry         |
 | vector<asset>    | **backed\_tokens**              | Vector of tokens that have been backed to this asset \([More Info](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Backing-tokens)\) |
 | vector<uint8\_t> | **immutable\_serialized\_data** | [Serialized data](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization#data-serialization) that can not be changed after creating the asset    |
