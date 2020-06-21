@@ -336,7 +336,7 @@ _**\<authorized\_creator\>**_, who needs to be in the _authorized_accounts_ vect
 |----------------|---------------------------|--------------------------------------------------------------------------------------------------------------------------------|
 | name           | **authorized_editor** | Account locking the template                                                                |
 | name           | **collection\_name**   | Name of the collection that the template belongs to                                                                                                              |
-| uint32_t       | **template\_id**      | ID of the template                                                                                               |
+| int32_t        | **template\_id**      | ID of the template                                                                                               |
 
 
 ### Description:
