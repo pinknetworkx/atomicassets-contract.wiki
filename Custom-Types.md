@@ -12,12 +12,14 @@ Valid types are:
 int8/ int16/ int32/ int64
 uint8/ uint16/ uint32/ uint64
 fixed8/ fixed16/ fixed32/ fixed64
-float/ double/ string/ ipfs/ bool/ byte
+float/ double/ string/ image/ ipfs/ bool/ byte
 
 or any valid type followed by [] to describe a vector.
 nested vectors (e.g. uint64[][]) are not allowed
 ```
 
+
+`image` is an alias for `string` and signals to NFT explorers to display the attribute as an image. It is expected to either include a URL starting with `http` or an IPFS hash, possibly followed by a folder structure (e.g. `<HASH>/common/10.jpg`).
 
 **FORMAT** is a struct with a name and type value, needed for [serialization](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Serialization).
 
