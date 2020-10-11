@@ -381,7 +381,7 @@ _**\<authorized\_minter\>**_, who needs to be in the _authorized_accounts_ vecto
 | Type           | Name               | Description                     |
 |----------------|--------------------|---------------------------------|
 | name           | **authorized\_editor** | Account editing the asset       |
-| name           | **owner**              | Account owning the asset        |
+| name           | **asset_owner**        | Account owning the asset        |
 | uint64\_t      | **asset\_id**          | ID of the asset                 |
 | [ATTRIBUTE_MAP](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Custom-Types#attribute_map) | **new\_mutable\_data** | Data to set the mutable data to |
 
